@@ -1,5 +1,7 @@
 import express from 'express';
 import path from 'node:path';
+import os from 'node:os';
+import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 import { ModelRegistry } from './models/registry.js';
@@ -17,9 +19,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 
 export function createOrchestratorServer({
-  projectDir = path.join(ROOT_DIR, 'project'),
+  projectDir = process.env.VERCEL
+    ? path.join(os.tmpdir(), 'codecrax-project')
+    : path.join(ROOT_DIR, 'project'),
   publicDir = path.join(ROOT_DIR, 'public'),
-  credentialsRoot = ROOT_DIR,
+  credentialsRoot = process.env.VERCEL ? os.tmpdir() : ROOT_DIR,
 } = {}) {
   const app = express();
   app.use((req, res, next) => {
@@ -34,6 +38,11 @@ export function createOrchestratorServer({
   app.use(express.json({ limit: '2mb' }));
   app.use(express.static(publicDir));
   app.use('/preview', express.static(projectDir));
+
+  app.get('/', (_req, res) => {
+    res.sendFile(path.join(publicDir, 'index.html'));
+  });
+  app.get('/favicon.ico', (_req, res) => res.status(204).end());
 
   const credentialsManager = new CredentialsManager(credentialsRoot);
   const registry = new ModelRegistry({ credentialsManager });
@@ -81,19 +90,39 @@ export function createOrchestratorServer({
     })
   );
 
-  // Initialize an empty workspace if none exists yet
+  // Initialize an empty workspace if none exists yet (serialized to prevent concurrent init races)
+  let initPromise = null;
   const ensureInitialized = async () => {
     if (stateManager.getState()) return;
-    const existing = await stateManager.load();
-    if (!existing) {
-      await engine.initializeProject({
-        goal: '',
-        preset: 'custom',
-        autoPlan: false,
+    if (!initPromise) {
+      initPromise = (async () => {
+        // On serverless platforms (e.g., Vercel), seed /tmp workspace from bundled ./project if present
+        if (projectDir !== path.join(ROOT_DIR, 'project')) {
+          try {
+            await fs.access(projectDir);
+          } catch {
+            try {
+              await fs.cp(path.join(ROOT_DIR, 'project'), projectDir, { recursive: true });
+            } catch {
+              // ignore if bundled project doesn't exist
+            }
+          }
+        }
+        const existing = await stateManager.load();
+        if (!existing) {
+          await engine.initializeProject({
+            goal: '',
+            preset: 'custom',
+            autoPlan: false,
+          });
+        } else {
+          await workspaceManager.initialize({ reset: false });
+        }
+      })().finally(() => {
+        initPromise = null;
       });
-    } else {
-      await workspaceManager.initialize({ reset: false });
     }
+    await initPromise;
   };
 
   app.get('/api/events', (req, res) => {
@@ -408,6 +437,11 @@ export function createOrchestratorServer({
     } catch (err) {
       res.status(500).json({ ok: false, error: err.message });
     }
+  });
+
+  app.use((err, _req, res, _next) => {
+    console.error('Unhandled server error:', err);
+    res.status(500).json({ ok: false, error: err?.message || 'Internal server error' });
   });
 
   return { app, engine, registry, workspaceManager, stateManager, credentialsManager };

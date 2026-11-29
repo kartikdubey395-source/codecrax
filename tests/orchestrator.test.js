@@ -489,3 +489,23 @@ test('transient 429 rate-limit cooldown retries cleanly without null modelResult
     await fs.rm(tmpProject, { recursive: true, force: true });
   }
 });
+
+test('root, favicon, and concurrent initial state requests never return 500', async () => {
+  const tmpProject = await fs.mkdtemp(path.join(os.tmpdir(), 'codecrax-initrace-'));
+  const { app } = createOrchestratorServer({ projectDir: tmpProject });
+
+  try {
+    const [s1, s2, prod, fav] = await Promise.all([
+      invokeExpress(app, { method: 'GET', url: '/api/state' }),
+      invokeExpress(app, { method: 'GET', url: '/api/state' }),
+      invokeExpress(app, { method: 'GET', url: '/api/product' }),
+      invokeExpress(app, { method: 'GET', url: '/favicon.ico' }),
+    ]);
+    assert.equal(s1.status, 200);
+    assert.equal(s2.status, 200);
+    assert.equal(prod.status, 200);
+    assert.equal(fav.status, 204);
+  } finally {
+    await fs.rm(tmpProject, { recursive: true, force: true });
+  }
+});
