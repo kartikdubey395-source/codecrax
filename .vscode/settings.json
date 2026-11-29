@@ -1,0 +1,10 @@
+{
+  "liveServer.settings.ignoreFiles": [
+    "**/project/**",
+    "**/project/**/*",
+    "**/tests/**",
+    "**/.env*",
+    "**/PROJECT_STATE.json",
+    "**/project/README.md"
+  ]
+}

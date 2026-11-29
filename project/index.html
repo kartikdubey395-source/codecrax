@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dino Run</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="ui-layer">
+            <div id="score-board">
+                <span id="hi-score">HI 00000</span>
+                <span id="current-score">00000</span>
+            </div>
+            <div id="overlay" class="visible">
+                <h1 id="overlay-title">DINO RUN</h1>
+                <p id="overlay-msg">Press SPACE or Tap to Start</p>
+                <button id="start-btn">START</button>
+            </div>
+            <button id="mute-btn">🔊</button>
+        </div>
+        <canvas id="gameCanvas"></canvas>
+    </div>
+    <script type="module" src="src/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ModelMESH — Liquid Glass AI Dev Orchestrator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Ambient liquid-glass background orbs -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div class="mesh-app">
+      <!-- Offline backend alert -->
+      <div id="backend-offline-banner" class="glass offline-banner hidden">
+        <span><strong>Backend offline on port 3000.</strong> Start with <code>npm start</code> or open <a href="http://localhost:3000">http://localhost:3000</a>.</span>
+      </div>
+
+      <div class="workspace-frame glass-window">
+        <!-- LEFT SIDEBAR: Brand, + New Session, History, Settings -->
+        <aside class="sidebar">
+          <div class="sidebar-top">
+            <div class="brand">
+              <div class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <path d="M14 3L24 9v10l-10 6L4 19V9l10-6Z" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M14 3v22M4 9l10 6 10-6M4 19l10-6 10 6" stroke="currentColor" stroke-width="1.3" opacity="0.7"/>
+                </svg>
+              </div>
+              <div>
+                <div class="brand-name">ModelMESH</div>
+                <div class="brand-tag">Multi-AI Repo Orchestrator</div>
+              </div>
+            </div>
+
+            <button id="new-session-btn" class="sidebar-cta">
+              <span>+ New Session</span>
+            </button>
+
+            <nav class="sidebar-nav">
+              <button class="nav-item" id="nav-open-live-btn">
+                <span class="nav-dot dot-live"></span>
+                <span>What's Happening</span>
+              </button>
+              <button class="nav-item" id="nav-open-completed-btn">
+                <span class="nav-dot dot-done"></span>
+                <span>Completed Gate</span>
+              </button>
+              <button class="nav-item" id="nav-open-terminal-btn">
+                <span class="nav-icon">&gt;_</span>
+                <span>Terminal &amp; Ollama</span>
+              </button>
+              <button class="nav-item" id="nav-open-product-btn">
+                <span class="nav-icon">🚀</span>
+                <span>Final Product Terminal</span>
+              </button>
+            </nav>
+          </div>
+
+          <div class="sidebar-history-wrap">
+            <div class="sidebar-section-label">
+              <span>History</span>
+              <span id="history-count" class="muted">0</span>
+            </div>
+            <div id="history-list" class="history-list">
+              <div class="history-empty">No past runs yet</div>
+            </div>
+          </div>
+
+          <div class="sidebar-footer">
+            <button id="connect-models-btn" class="sidebar-settings-btn">
+              <span>⚙</span>
+              <span id="connect-models-label">Connect Models (Sandbox)</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- CENTER STAGE: Chatbox, Welcome Hero, Conversation Feed -->
+        <main class="chat-stage">
+          <header class="stage-header">
+            <div class="stage-title-group">
+              <span class="pill pill-glass" id="workspace-pill">Shared Repo: /project</span>
+              <span id="sse-badge" class="pill pill-neutral">Connecting...</span>
+              <span id="pipeline-badge" class="pill pill-info">initialized</span>
+            </div>
+            <div class="stage-actions">
+              <button id="open-product-btn" class="btn btn-primary btn-sm">🚀 Final Product</button>
+              <button id="toggle-live-popup-btn" class="btn btn-glass btn-sm">Live Window</button>
+              <button id="toggle-completed-popup-btn" class="btn btn-glass btn-sm">Completed Window</button>
+            </div>
+          </header>
+
+          <!-- Welcome Hero (visible before chat messages start) -->
+          <section id="welcome-hero" class="welcome-hero">
+            <div class="hero-emblem" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M24 5L41 15v18L24 43 7 33V15L24 5Z" stroke="url(#meshGrad)" stroke-width="2.4"/>
+                <path d="M24 5v38M7 15l17 10 17-10M7 33l17-10 17 10" stroke="url(#meshGrad)" stroke-width="1.6" opacity="0.75"/>
+                <defs>
+                  <linearGradient id="meshGrad" x1="7" y1="5" x2="41" y2="43" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#93c5fd"/>
+                    <stop offset="0.5" stop-color="#c084fc"/>
+                    <stop offset="1" stop-color="#5eead4"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <h1>Welcome to ModelMESH. What should we build?</h1>
+            <p class="hero-sub">One shared <code>/project</code> workspace · Ollama/Gemini cheap routing · Evidence-first verification · Auto-escalation to Claude</p>
+
+            <div class="starter-prompts">
+              <button class="starter-chip" data-preset="auth-demo" data-goal="Build a secure JWT authentication & refresh-token rotation service">
+                <span class="chip-icon">✦</span>
+                <span>Build secure JWT auth &amp; refresh rotation <em>(Flagship Escalation + Hallucination Demo)</em></span>
+              </button>
+              <button class="starter-chip" data-preset="custom-escalation" data-goal="Build a validated order-processing service with idempotency keys">
+                <span class="chip-icon">⚡</span>
+                <span>Build idempotent order service <em>(Simulate Escalation)</em></span>
+              </button>
+              <button class="starter-chip" data-preset="custom" data-goal="Create a modular rate-limiter utility with sliding window tests">
+                <span class="chip-icon">◈</span>
+                <span>Create sliding-window rate limiter <em>(Standard Routing)</em></span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Interactive Chat Feed -->
+          <section id="chat-feed" class="chat-feed hidden"></section>
+
+          <!-- Floating Liquid Glass Composer -->
+          <footer class="composer-dock">
+            <div class="composer-card glass-composer">
+              <div class="composer-meta-row">
+                <div class="meta-chips">
+                  <select id="preset-select" class="glass-select" title="Routing mode">
+                    <option value="auth-demo">Flagship Demo: JWT Auth</option>
+                    <option value="custom-escalation">Custom (Simulate Escalation)</option>
+                    <option value="custom">Custom (Standard)</option>
+                  </select>
+                  <label class="checkbox-inline" title="Run built-in deterministic demo engine even if API keys are connected">
+                    <input id="force-sandbox-checkbox" type="checkbox" />
+                    <span>Sandbox Mode</span>
+                  </label>
+                </div>
+                <div class="meta-chips">
+                  <button id="init-btn" class="btn btn-glass btn-xs">Reset Repo</button>
+                </div>
+              </div>
+
+              <textarea
+                id="goal-input"
+                rows="2"
+                placeholder=""
+              ></textarea>
+
+              <div class="composer-bottom-row">
+                <div class="composer-hints">
+                  <span class="hint-chip" id="composer-mode-hint">Mode: New / Run Orchestrator</span>
+                </div>
+                <div class="composer-send-group">
+                  <button id="pause-btn" class="btn btn-glass btn-xs hidden" title="Pause or resume orchestration">⏸ Pause</button>
+                  <button id="stop-btn" class="btn btn-glass btn-xs hidden" title="Stop running orchestration">■ Stop</button>
+                  <button id="execute-btn" class="btn-send" title="Run Orchestrator">
+                    <span id="execute-btn-icon">▶</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </footer>
+        </main>
+
+        <!-- RIGHT FLOATING POP-UP WINDOWS: "What's Happening" (Open) + "Completed" Window -->
+        <aside id="side-windows" class="side-windows">
+          <!-- Window 1: Open "What's Happening" Live Orchestration Window -->
+          <section id="live-popup-window" class="popup-window glass-popup">
+            <div class="popup-titlebar">
+              <div class="window-dots">
+                <span class="wdot wdot-red"></span>
+                <span class="wdot wdot-yellow"></span>
+                <span class="wdot wdot-green"></span>
+              </div>
+              <span class="popup-title">What's Happening · Live</span>
+              <span class="muted" id="log-count">0 events</span>
+            </div>
+
+            <div class="popup-tabs">
+              <button class="tab-btn active" data-tab="live-tree">Live Tree</button>
+              <button class="tab-btn" data-tab="key-graph">Key Graph</button>
+              <button class="tab-btn" data-tab="tasks-models">Models &amp; Tasks</button>
+              <button class="tab-btn" data-tab="state-files">Repo &amp; State</button>
+              <button class="tab-btn" data-tab="terminal">&gt;_ Terminal</button>
+            </div>
+
+            <div class="popup-body">
+              <div id="tab-live-tree" class="tab-pane active">
+                <div class="tree-preview" id="orchestration-tree">
+                  <div class="empty-state">Waiting for orchestrator run...</div>
+                </div>
+                <div class="panel-subheader">Live Execution Events</div>
+                <div class="timeline-list" id="timeline-list"></div>
+              </div>
+
+              <div id="tab-key-graph" class="tab-pane">
+                <div class="sub-header-row">
+                  <span>API Key Usage &amp; Failover Graph</span>
+                  <span class="muted" id="key-graph-count">0 calls</span>
+                </div>
+                <div class="key-graph-legend">
+                  <span><i class="legend-dot dot-pass"></i>Verified Pass</span>
+                  <span><i class="legend-dot dot-switch"></i>Quota Exhausted → Auto-Switched</span>
+                  <span><i class="legend-dot dot-fail"></i>Failed / Override</span>
+                </div>
+                <div id="key-graph-svg-wrap" class="key-graph-svg-wrap">
+                  <div class="empty-state">Run the orchestrator to view when each API key was used and any automatic failover switches.</div>
+                </div>
+                <div class="panel-subheader">Chronological Key Ledger</div>
+                <div id="key-ledger-list" class="key-ledger-list"></div>
+              </div>
+
+              <div id="tab-tasks-models" class="tab-pane">
+                <div class="sub-header-row">
+                  <span>Task Graph</span>
+                  <span class="muted" id="task-counter">0 / 0 done</span>
+                </div>
+                <div id="task-graph" class="task-graph"></div>
+
+                <div class="sub-header-row" style="margin-top: 14px;">
+                  <span>Model Utilization</span>
+                  <span class="muted" id="total-calls-label">0 calls</span>
+                </div>
+                <div id="tier-utilization" class="utilization-bars"></div>
+                <div id="model-roster" class="model-roster"></div>
+              </div>
+
+              <div id="tab-state-files" class="tab-pane">
+                <div class="sub-tab-row">
+                  <button class="sub-tab-btn active" data-subtab="files">Files</button>
+                  <button class="sub-tab-btn" data-subtab="state-json">PROJECT_STATE.json</button>
+                  <button class="sub-tab-btn" data-subtab="readme">README.md</button>
+                </div>
+                <div id="subtab-files" class="sub-tab-pane active">
+                  <div id="state-bars" class="state-bars"></div>
+                  <div class="panel-subheader">Shared <code>/project</code> Files</div>
+                  <ul id="workspace-files" class="file-list"></ul>
+                </div>
+                <div id="subtab-state-json" class="sub-tab-pane">
+                  <pre id="state-json-pre" class="code-viewer"></pre>
+                </div>
+                <div id="subtab-readme" class="sub-tab-pane">
+                  <pre id="readme-pre" class="code-viewer"></pre>
+                </div>
+              </div>
+
+              <div id="tab-terminal" class="tab-pane">
+                <div class="terminal-toolbar">
+                  <span id="ollama-local-pill" class="pill pill-neutral">Checking Ollama...</span>
+                  <button id="refresh-ollama-btn" class="btn btn-glass btn-xs">Detect Local</button>
+                </div>
+                <div class="terminal-quick-cmds">
+                  <button class="btn btn-glass btn-xs quick-cmd-btn" data-cmd="ollama list">ollama list</button>
+                  <button class="btn btn-glass btn-xs quick-cmd-btn" data-cmd="ollama --version">version</button>
+                  <button class="btn btn-glass btn-xs quick-cmd-btn" data-cmd="ollama pull qwen2.5-coder:7b">pull qwen2.5</button>
+                  <button class="btn btn-glass btn-xs quick-cmd-btn" data-cmd="npm test" data-cwd="project">npm test</button>
+                </div>
+                <div class="terminal-input-row">
+                  <select id="terminal-cwd-select" class="glass-select">
+                    <option value="root">/</option>
+                    <option value="project">/project</option>
+                  </select>
+                  <input id="terminal-cmd-input" type="text" placeholder="Run command (ollama list, ls, npm test)..." />
+                  <button id="terminal-run-btn" class="btn btn-primary btn-xs">Run</button>
+                </div>
+                <pre id="terminal-output-pre" class="code-viewer terminal-output">$ Ready. Run `ollama list` or any local command.</pre>
+              </div>
+            </div>
+          </section>
+
+          <!-- Window 2: Pop-up "Completed & Developer Review" Window -->
+          <section id="completed-popup-window" class="popup-window glass-popup completed-popup">
+            <div class="popup-titlebar">
+              <div class="window-dots">
+                <span class="wdot wdot-green"></span>
+                <span class="wdot wdot-yellow"></span>
+              </div>
+              <span class="popup-title" id="completed-window-title">Completed &amp; Review</span>
+              <span id="verification-status-pill" class="pill pill-neutral">PENDING</span>
+            </div>
+
+            <div class="popup-body">
+              <div id="completed-empty-note" class="empty-state"></div>
+
+              <div id="completed-list-preview" class="completed-checklist"></div>
+
+              <div id="verification-banner" class="verification-inner hidden">
+                <div class="verification-metrics" id="verification-metrics"></div>
+                <div class="verification-btns">
+                  <button id="view-product-btn" class="btn btn-primary btn-sm">🚀 FINAL PRODUCT</button>
+                  <button id="view-code-btn" class="btn btn-glass btn-sm">VIEW CODE</button>
+                  <button id="view-changes-btn" class="btn btn-glass btn-sm">VIEW CHANGES</button>
+                </div>
+                <div class="sendback-row">
+                  <input
+                    id="feedback-input"
+                    type="text"
+                    placeholder="Feedback for Send Back..."
+                  />
+                  <button id="send-back-btn" class="btn btn-warn btn-sm">↺ SEND BACK</button>
+                  <button id="approve-btn" class="btn btn-success btn-sm">✓ APPROVE</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Modal for [ VIEW CODE ], [ VIEW CHANGES ], and [ Connect Models ] -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal-dialog glass-popup">
+        <div class="modal-header">
+          <h3 id="modal-title">Inspect Workspace</h3>
+          <button id="modal-close" class="btn btn-glass btn-sm">Close</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>

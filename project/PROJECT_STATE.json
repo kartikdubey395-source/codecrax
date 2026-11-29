@@ -1,0 +1,129 @@
+{
+  "goal": "make me a dino running game",
+  "status": "ready_for_review",
+  "architecture": {
+    "frontend": "Web Dashboard (HTML/JS)",
+    "backend": "Node.js (ESM)",
+    "database": "In-Memory Store (Demo)"
+  },
+  "tasks": [
+    {
+      "id": "app-001",
+      "description": "Design core state machine, physics/logic engine, and unit tests for: make me a dino running game",
+      "complexity": "low",
+      "securityRisk": "low",
+      "requiredReasoning": "standard",
+      "simulateEscalation": false,
+      "status": "completed",
+      "model": "gemini-flash",
+      "attempts": 1,
+      "failedAttempts": 0,
+      "delegatedTo": null,
+      "parentTaskId": null
+    },
+    {
+      "id": "app-002",
+      "description": "Build polished interactive index.html UI/canvas, progressive difficulty/objects, and localStorage persistence (no backend server needed) for: make me a dino running game",
+      "complexity": "medium",
+      "securityRisk": "low",
+      "requiredReasoning": "deep",
+      "simulateEscalation": false,
+      "status": "completed",
+      "model": "gemini-flash",
+      "attempts": 1,
+      "failedAttempts": 0,
+      "delegatedTo": null,
+      "parentTaskId": null
+    },
+    {
+      "id": "app-003",
+      "description": "Verify contract consistency between index.html and src/ modules plus edge-case tests for: make me a dino running game",
+      "complexity": "medium",
+      "securityRisk": "low",
+      "requiredReasoning": "integration",
+      "simulateEscalation": false,
+      "status": "completed",
+      "model": "gemini-flash",
+      "attempts": 2,
+      "failedAttempts": 1,
+      "delegatedTo": null,
+      "parentTaskId": null
+    },
+    {
+      "id": "rev-001",
+      "description": "Developer feedback: Build a complete playable Dino Run endless runner game from scratch.\n\nGoal\n\nCreate a polished browser-based endless runner inspired by the simple mechanics of the Chrome Dino game.\n\nThe player controls a dinosaur running automatically from left to right. Obstacles approach from the right, and the player must jump over them. The game gets progressively faster and harder.\n\nTechnology\n\nUse:\n\n* HTML5\n* CSS3\n* Vanilla JavaScript\n* HTML5 Canvas for gameplay\n* No frameworks\n* No external game engine\n* No external assets that require downloading\n\nCreate a clean project structure:\n\ndino-run/\n├── index.html\n├── style.css\n├── game.js\n├── README.md\n└── assets/\n\nCore gameplay\n\nImplement:\n\n1. Dinosaur automatically runs.\n2. Player presses Space or ArrowUp to jump.\n3. Dinosaur must have gravity and realistic jump physics.\n4. Dinosaur cannot double-jump unless explicitly enabled.\n5. Obstacles continuously spawn from the right.\n6. Dinosaur collision with an obstacle ends the game.\n7. Player can press R or click Restart to restart.\n8. Score continuously increases while playing.\n9. Display a high score.\n10. Game speed gradually increases.\n11. Obstacle spawn frequency increases with difficulty.\n12. Game should continue indefinitely until the player crashes.\n\nGame states\n\nImplement:\n\nREADY\n  ↓\nPLAYING\n  ↓\nGAME OVER\n  ↓\nRESTART\n  ↓\nPLAYING\n\nThe game should start only after the user presses Space/clicks Start.\n\nDinosaur\n\nCreate the dinosaur using Canvas drawing or simple generated shapes.\n\nIt should have:\n\n* Body\n* Head\n* Eye\n* Legs\n* Tail\n* Running animation\n\nUse two alternating running frames so the legs visually move while running.\n\nDuring jumping, use an appropriate jumping pose.\n\nObstacles\n\nCreate multiple obstacle types:\n\n* Small cactus\n* Large cactus\n* Double cactus\n* Random cactus combinations\n\nEach obstacle should have different width/height.\n\nSpawn obstacles using randomized but fair intervals.\n\nNever create an impossible obstacle pattern.\n\nPhysics\n\nUse a proper game loop based on:\n\nrequestAnimationFrame()\n\nImplement:\n\nvelocityY\ngravity\njumpForce\ngroundY\n\nExample logic:\n\nvelocityY += gravity;\ndinoY += velocityY;\n\nPrevent the dinosaur from falling through the ground.\n\nCollision detection\n\nImplement reliable rectangle-based collision detection.\n\nUse the dinosaur’s actual bounding box and obstacle bounding boxes.\n\nAvoid making the collision box unnecessarily large.\n\nDifficulty\n\nStart at a comfortable speed.\n\nGradually increase:\n\ngameSpeed\nobstacle frequency\nobstacle variety\n\nDo not increase difficulty so quickly that the game becomes impossible.\n\nVisual design\n\nUse a clean minimalist style.\n\nInclude:\n\n* Light background\n* Ground line\n* Clouds\n* Small environmental details\n* Pixel-inspired dinosaur\n* Pixel-inspired cactus\n* Smooth animation\n\nAdd subtle parallax movement to clouds/background elements.\n\nInclude a responsive layout so the game works on desktop and mobile.\n\nUI\n\nDisplay:\n\nDINO RUN\nSCORE: 00000\nHI: 00000\n\nOn the start screen:\n\nDINO RUN\nPress SPACE to Start\n\nOn game over:\n\nGAME OVER\nScore: 00125\nHigh Score: 00342\nPress R to Restart\n\nAlso provide clickable Start/Restart buttons for users who don’t use the keyboard.\n\nControls\n\nSupport:\n\nSPACE       Jump / Start\nARROW UP    Jump\nR           Restart\nMouse Click Start/Restart\nTouch       Jump on mobile\n\nPrevent browser scrolling when Space or ArrowUp is used during gameplay.\n\nAudio\n\nAdd optional simple generated sound effects using the Web Audio API:\n\n* Jump sound\n* Collision sound\n* Start sound\n\nDo not require external audio files.\n\nInclude a mute button.\n\nHigh score\n\nStore the highest score using:\n\nlocalStorage\n\nThe high score should persist after refreshing the browser.\n\nCode quality\n\nKeep the code modular.\n\nUse functions/classes such as:\n\ninitGame()\nstartGame()\nupdateGame()\ndrawGame()\nspawnObstacle()\nupdateObstacles()\ncheckCollision()\njump()\ngameOver()\nrestartGame()\nupdateScore()\nincreaseDifficulty()\n\nSeparate game logic from rendering where practical.\n\nAdd comments explaining important physics and collision logic.\n\nAvoid unnecessary dependencies.\n\nDo not use placeholder functionality.\n\nImportant requirement: actual working game\n\nDo not just create a visual mockup.\n\nThe final result must be fully playable.\n\nBefore declaring the project complete:\n\n1. Start the game.\n2. Verify jumping works.\n3. Verify gravity works.\n4. Verify obstacles spawn.\n5. Verify collisions work.\n6. Verify game-over state works.\n7. Verify restart works.\n8. Verify score increases.\n9. Verify high score persistence.\n10. Verify difficulty progression.\n11. Verify keyboard controls.\n12. Verify mobile/touch controls.\n13. Fix any discovered bugs.\n\nREADME\n\nCreate a README explaining:\n\n* How to run the game\n* Controls\n* Game mechanics\n* Project structure\n* Physics implementation\n* Collision system\n* Difficulty system\n* How high scores are stored\n\nAt the end, provide a short summary of:\n\n* Files created\n* Features implemented\n* Tests performed\n* Any known limitations",
+      "complexity": "medium",
+      "securityRisk": "medium",
+      "requiredReasoning": "standard",
+      "simulateEscalation": false,
+      "status": "completed",
+      "model": "gemini-flash",
+      "attempts": 2,
+      "failedAttempts": 1,
+      "delegatedTo": null,
+      "parentTaskId": null
+    }
+  ],
+  "current_task": null,
+  "completed": [
+    "Design core state machine, physics/logic engine, and unit tests for: make me a dino running game",
+    "Build polished interactive index.html UI/canvas, progressive difficulty/objects, and localStorage persistence (no backend server needed) for: make me a dino running game",
+    "Verify contract consistency between index.html and src/ modules plus edge-case tests for: make me a dino running game",
+    "Developer feedback: Build a complete playable Dino Run endless runner game from scratch.\n\nGoal\n\nCreate a polished browser-based endless runner inspired by the simple mechanics of the Chrome Dino game.\n\nThe player controls a dinosaur running automatically from left to right. Obstacles approach from the right, and the player must jump over them. The game gets progressively faster and harder.\n\nTechnology\n\nUse:\n\n* HTML5\n* CSS3\n* Vanilla JavaScript\n* HTML5 Canvas for gameplay\n* No frameworks\n* No external game engine\n* No external assets that require downloading\n\nCreate a clean project structure:\n\ndino-run/\n├── index.html\n├── style.css\n├── game.js\n├── README.md\n└── assets/\n\nCore gameplay\n\nImplement:\n\n1. Dinosaur automatically runs.\n2. Player presses Space or ArrowUp to jump.\n3. Dinosaur must have gravity and realistic jump physics.\n4. Dinosaur cannot double-jump unless explicitly enabled.\n5. Obstacles continuously spawn from the right.\n6. Dinosaur collision with an obstacle ends the game.\n7. Player can press R or click Restart to restart.\n8. Score continuously increases while playing.\n9. Display a high score.\n10. Game speed gradually increases.\n11. Obstacle spawn frequency increases with difficulty.\n12. Game should continue indefinitely until the player crashes.\n\nGame states\n\nImplement:\n\nREADY\n  ↓\nPLAYING\n  ↓\nGAME OVER\n  ↓\nRESTART\n  ↓\nPLAYING\n\nThe game should start only after the user presses Space/clicks Start.\n\nDinosaur\n\nCreate the dinosaur using Canvas drawing or simple generated shapes.\n\nIt should have:\n\n* Body\n* Head\n* Eye\n* Legs\n* Tail\n* Running animation\n\nUse two alternating running frames so the legs visually move while running.\n\nDuring jumping, use an appropriate jumping pose.\n\nObstacles\n\nCreate multiple obstacle types:\n\n* Small cactus\n* Large cactus\n* Double cactus\n* Random cactus combinations\n\nEach obstacle should have different width/height.\n\nSpawn obstacles using randomized but fair intervals.\n\nNever create an impossible obstacle pattern.\n\nPhysics\n\nUse a proper game loop based on:\n\nrequestAnimationFrame()\n\nImplement:\n\nvelocityY\ngravity\njumpForce\ngroundY\n\nExample logic:\n\nvelocityY += gravity;\ndinoY += velocityY;\n\nPrevent the dinosaur from falling through the ground.\n\nCollision detection\n\nImplement reliable rectangle-based collision detection.\n\nUse the dinosaur’s actual bounding box and obstacle bounding boxes.\n\nAvoid making the collision box unnecessarily large.\n\nDifficulty\n\nStart at a comfortable speed.\n\nGradually increase:\n\ngameSpeed\nobstacle frequency\nobstacle variety\n\nDo not increase difficulty so quickly that the game becomes impossible.\n\nVisual design\n\nUse a clean minimalist style.\n\nInclude:\n\n* Light background\n* Ground line\n* Clouds\n* Small environmental details\n* Pixel-inspired dinosaur\n* Pixel-inspired cactus\n* Smooth animation\n\nAdd subtle parallax movement to clouds/background elements.\n\nInclude a responsive layout so the game works on desktop and mobile.\n\nUI\n\nDisplay:\n\nDINO RUN\nSCORE: 00000\nHI: 00000\n\nOn the start screen:\n\nDINO RUN\nPress SPACE to Start\n\nOn game over:\n\nGAME OVER\nScore: 00125\nHigh Score: 00342\nPress R to Restart\n\nAlso provide clickable Start/Restart buttons for users who don’t use the keyboard.\n\nControls\n\nSupport:\n\nSPACE       Jump / Start\nARROW UP    Jump\nR           Restart\nMouse Click Start/Restart\nTouch       Jump on mobile\n\nPrevent browser scrolling when Space or ArrowUp is used during gameplay.\n\nAudio\n\nAdd optional simple generated sound effects using the Web Audio API:\n\n* Jump sound\n* Collision sound\n* Start sound\n\nDo not require external audio files.\n\nInclude a mute button.\n\nHigh score\n\nStore the highest score using:\n\nlocalStorage\n\nThe high score should persist after refreshing the browser.\n\nCode quality\n\nKeep the code modular.\n\nUse functions/classes such as:\n\ninitGame()\nstartGame()\nupdateGame()\ndrawGame()\nspawnObstacle()\nupdateObstacles()\ncheckCollision()\njump()\ngameOver()\nrestartGame()\nupdateScore()\nincreaseDifficulty()\n\nSeparate game logic from rendering where practical.\n\nAdd comments explaining important physics and collision logic.\n\nAvoid unnecessary dependencies.\n\nDo not use placeholder functionality.\n\nImportant requirement: actual working game\n\nDo not just create a visual mockup.\n\nThe final result must be fully playable.\n\nBefore declaring the project complete:\n\n1. Start the game.\n2. Verify jumping works.\n3. Verify gravity works.\n4. Verify obstacles spawn.\n5. Verify collisions work.\n6. Verify game-over state works.\n7. Verify restart works.\n8. Verify score increases.\n9. Verify high score persistence.\n10. Verify difficulty progression.\n11. Verify keyboard controls.\n12. Verify mobile/touch controls.\n13. Fix any discovered bugs.\n\nREADME\n\nCreate a README explaining:\n\n* How to run the game\n* Controls\n* Game mechanics\n* Project structure\n* Physics implementation\n* Collision system\n* Difficulty system\n* How high scores are stored\n\nAt the end, provide a short summary of:\n\n* Files created\n* Features implemented\n* Tests performed\n* Any known limitations"
+  ],
+  "failed_attempts": [
+    {
+      "task": "Verify contract consistency between index.html and src/ modules plus edge-case tests for: make me a dino running game",
+      "taskId": "app-003",
+      "model": "Gemini 3 Flash",
+      "reason": "HALLUCINATION DETECTED: Model claimed \"completed\" (6 passed), but real npm test failed (2/7 failed: GameStateManager: transitions correctly, GameStateManager: score updates)",
+      "hallucinated": true,
+      "timestamp": "2026-11-29T08:52:23.928Z"
+    },
+    {
+      "task": "Developer feedback: Build a complete playable Dino Run endless runner game from scratch.\n\nGoal\n\nCreate a polished browser-based endless runner inspired by the simple mechanics of the Chrome Dino game.\n\nThe player controls a dinosaur running automatically from left to right. Obstacles approach from the right, and the player must jump over them. The game gets progressively faster and harder.\n\nTechnology\n\nUse:\n\n* HTML5\n* CSS3\n* Vanilla JavaScript\n* HTML5 Canvas for gameplay\n* No frameworks\n* No external game engine\n* No external assets that require downloading\n\nCreate a clean project structure:\n\ndino-run/\n├── index.html\n├── style.css\n├── game.js\n├── README.md\n└── assets/\n\nCore gameplay\n\nImplement:\n\n1. Dinosaur automatically runs.\n2. Player presses Space or ArrowUp to jump.\n3. Dinosaur must have gravity and realistic jump physics.\n4. Dinosaur cannot double-jump unless explicitly enabled.\n5. Obstacles continuously spawn from the right.\n6. Dinosaur collision with an obstacle ends the game.\n7. Player can press R or click Restart to restart.\n8. Score continuously increases while playing.\n9. Display a high score.\n10. Game speed gradually increases.\n11. Obstacle spawn frequency increases with difficulty.\n12. Game should continue indefinitely until the player crashes.\n\nGame states\n\nImplement:\n\nREADY\n  ↓\nPLAYING\n  ↓\nGAME OVER\n  ↓\nRESTART\n  ↓\nPLAYING\n\nThe game should start only after the user presses Space/clicks Start.\n\nDinosaur\n\nCreate the dinosaur using Canvas drawing or simple generated shapes.\n\nIt should have:\n\n* Body\n* Head\n* Eye\n* Legs\n* Tail\n* Running animation\n\nUse two alternating running frames so the legs visually move while running.\n\nDuring jumping, use an appropriate jumping pose.\n\nObstacles\n\nCreate multiple obstacle types:\n\n* Small cactus\n* Large cactus\n* Double cactus\n* Random cactus combinations\n\nEach obstacle should have different width/height.\n\nSpawn obstacles using randomized but fair intervals.\n\nNever create an impossible obstacle pattern.\n\nPhysics\n\nUse a proper game loop based on:\n\nrequestAnimationFrame()\n\nImplement:\n\nvelocityY\ngravity\njumpForce\ngroundY\n\nExample logic:\n\nvelocityY += gravity;\ndinoY += velocityY;\n\nPrevent the dinosaur from falling through the ground.\n\nCollision detection\n\nImplement reliable rectangle-based collision detection.\n\nUse the dinosaur’s actual bounding box and obstacle bounding boxes.\n\nAvoid making the collision box unnecessarily large.\n\nDifficulty\n\nStart at a comfortable speed.\n\nGradually increase:\n\ngameSpeed\nobstacle frequency\nobstacle variety\n\nDo not increase difficulty so quickly that the game becomes impossible.\n\nVisual design\n\nUse a clean minimalist style.\n\nInclude:\n\n* Light background\n* Ground line\n* Clouds\n* Small environmental details\n* Pixel-inspired dinosaur\n* Pixel-inspired cactus\n* Smooth animation\n\nAdd subtle parallax movement to clouds/background elements.\n\nInclude a responsive layout so the game works on desktop and mobile.\n\nUI\n\nDisplay:\n\nDINO RUN\nSCORE: 00000\nHI: 00000\n\nOn the start screen:\n\nDINO RUN\nPress SPACE to Start\n\nOn game over:\n\nGAME OVER\nScore: 00125\nHigh Score: 00342\nPress R to Restart\n\nAlso provide clickable Start/Restart buttons for users who don’t use the keyboard.\n\nControls\n\nSupport:\n\nSPACE       Jump / Start\nARROW UP    Jump\nR           Restart\nMouse Click Start/Restart\nTouch       Jump on mobile\n\nPrevent browser scrolling when Space or ArrowUp is used during gameplay.\n\nAudio\n\nAdd optional simple generated sound effects using the Web Audio API:\n\n* Jump sound\n* Collision sound\n* Start sound\n\nDo not require external audio files.\n\nInclude a mute button.\n\nHigh score\n\nStore the highest score using:\n\nlocalStorage\n\nThe high score should persist after refreshing the browser.\n\nCode quality\n\nKeep the code modular.\n\nUse functions/classes such as:\n\ninitGame()\nstartGame()\nupdateGame()\ndrawGame()\nspawnObstacle()\nupdateObstacles()\ncheckCollision()\njump()\ngameOver()\nrestartGame()\nupdateScore()\nincreaseDifficulty()\n\nSeparate game logic from rendering where practical.\n\nAdd comments explaining important physics and collision logic.\n\nAvoid unnecessary dependencies.\n\nDo not use placeholder functionality.\n\nImportant requirement: actual working game\n\nDo not just create a visual mockup.\n\nThe final result must be fully playable.\n\nBefore declaring the project complete:\n\n1. Start the game.\n2. Verify jumping works.\n3. Verify gravity works.\n4. Verify obstacles spawn.\n5. Verify collisions work.\n6. Verify game-over state works.\n7. Verify restart works.\n8. Verify score increases.\n9. Verify high score persistence.\n10. Verify difficulty progression.\n11. Verify keyboard controls.\n12. Verify mobile/touch controls.\n13. Fix any discovered bugs.\n\nREADME\n\nCreate a README explaining:\n\n* How to run the game\n* Controls\n* Game mechanics\n* Project structure\n* Physics implementation\n* Collision system\n* Difficulty system\n* How high scores are stored\n\nAt the end, provide a short summary of:\n\n* Files created\n* Features implemented\n* Tests performed\n* Any known limitations",
+      "taskId": "rev-001",
+      "model": "Gemini 3 Flash",
+      "reason": "HALLUCINATION DETECTED: Model claimed \"completed\" (5 passed), but real npm test failed (2/7 failed: GameStateManager: transitions correctly, GameStateManager: score updates)",
+      "hallucinated": true,
+      "timestamp": "2026-11-29T08:53:44.153Z"
+    }
+  ],
+  "pending": [],
+  "rules": [
+    "Do not split models into separate repositories — use shared /project workspace only",
+    "All authentication and security endpoints require automated tests",
+    "Never trust model self-reported success without running real verification checks"
+  ],
+  "escalations": [],
+  "delegations": [],
+  "hallucinations_caught": [
+    {
+      "taskId": "app-003",
+      "model": "Gemini 3 Flash",
+      "reason": "HALLUCINATION DETECTED: Model claimed \"completed\" (6 passed), but real npm test failed (2/7 failed: GameStateManager: transitions correctly, GameStateManager: score updates)",
+      "timestamp": "2026-11-29T08:52:23.928Z"
+    },
+    {
+      "taskId": "rev-001",
+      "model": "Gemini 3 Flash",
+      "reason": "HALLUCINATION DETECTED: Model claimed \"completed\" (5 passed), but real npm test failed (2/7 failed: GameStateManager: transitions correctly, GameStateManager: score updates)",
+      "timestamp": "2026-11-29T08:53:44.153Z"
+    }
+  ],
+  "unresolved_warnings": [
+    "2 model hallucination claim(s) overridden and resolved via escalation"
+  ],
+  "decisions": [
+    "app-001 resolved & verified by Gemini 3 Flash (5/5 tests passing)",
+    "app-002 resolved & verified by Gemini 3 Flash (5/5 tests passing)",
+    "app-003 resolved & verified by Gemini 3 Flash (7/7 tests passing)",
+    "rev-001 resolved & verified by Gemini 3 Flash (7/7 tests passing)"
+  ],
+  "last_test_summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7
+  },
+  "updated_at": "2026-11-29T08:53:57.906Z"
+}

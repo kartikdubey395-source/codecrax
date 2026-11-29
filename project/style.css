@@ -1,0 +1,13 @@
+body { margin: 0; padding: 0; background: #f0f0f0; font-family: 'Courier New', Courier, monospace; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; user-select: none; }
+#game-container { position: relative; width: 100%; max-width: 800px; height: 200px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+canvas { display: block; width: 100%; height: 100%; }
+#ui-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+#score-board { position: absolute; top: 10px; right: 20px; color: #535353; font-size: 18px; font-weight: bold; }
+#hi-score { margin-right: 15px; color: #757575; }
+#overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.8); display: flex; flex-direction: column; justify-content: center; align-items: center; pointer-events: auto; transition: opacity 0.3s; }
+#overlay.hidden { opacity: 0; pointer-events: none; }
+#overlay-title { color: #535353; margin: 0; font-size: 32px; }
+#overlay-msg { color: #757575; margin: 10px 0; }
+#start-btn { padding: 10px 20px; font-family: inherit; font-size: 16px; background: #535353; color: white; border: none; cursor: pointer; border-radius: 4px; }
+#start-btn:hover { background: #333; }
+#mute-btn { position: absolute; bottom: 10px; right: 10px; background: none; border: none; font-size: 20px; cursor: pointer; pointer-events: auto; }
